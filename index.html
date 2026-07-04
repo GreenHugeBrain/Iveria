@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iveria Cafe — ვარდების მოედანი, თბილისი</title>
+  <meta name="description" content="Iveria Cafe — Tiramisu, Basque Cheesecake, ტერასა ქალაქის ხედით. ვარდების მოედანი 1, თბილისი. ღიაა 24:00-მდე. ☎ 591 02 78 33" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Editorial+New:ital@0;1&family=Neue+Montreal:wght@300;400;500&family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0d1b2a;
+      --navy2:   #162032;
+      --navy3:   #1e2d40;
+      --sky:     #2a4a6b;
+      --blue:    #3a6ea8;
+      --gold:    #c9a84c;
+      --gold-lt: #e2c06a;
+      --gold-dim:rgba(201,168,76,0.12);
+      --cream:   #f8f4ec;
+      --warm:    #f0e8d8;
+      --mist:    rgba(248,244,236,0.06);
+      --border:  rgba(201,168,76,0.15);
+      --border2: rgba(255,255,255,0.07);
+      --text:    rgba(248,244,236,0.85);
+      --text-dim:rgba(248,244,236,0.4);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans Georgian', 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--cream);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CURSOR ── */
+    #c {
+      position: fixed; z-index: 9999; pointer-events: none;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.6);
+      transform: translate(-50%,-50%);
+      transition: width 0.3s, height 0.3s, background 0.3s, border-color 0.3s;
+      mix-blend-mode: normal;
+    }
+    #c.h { width: 64px; height: 64px; background: rgba(201,168,76,0.08); border-color: var(--gold); }
+    #cd {
+      position: fixed; z-index: 9999; pointer-events: none;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--gold); transform: translate(-50%,-50%);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 28px 64px;
+      transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    nav.s {
+      background: rgba(13,27,42,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border2);
+      padding: 16px 64px;
+    }
+    .logo {
+      display: flex; flex-direction: column;
+      text-decoration: none;
+    }
+    .logo-main {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.4rem; font-weight: 700; font-style: italic;
+      color: var(--cream); letter-spacing: 0.01em; line-height: 1;
+    }
+    .logo-sub {
+      font-size: 0.55rem; font-weight: 500; color: var(--gold);
+      letter-spacing: 0.28em; text-transform: uppercase; margin-top: 3px;
+    }
+    .nav-center { display: flex; gap: 36px; list-style: none; }
+    .nav-center a {
+      text-decoration: none; color: var(--text-dim);
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: color 0.3s; position: relative;
+    }
+    .nav-center a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px;
+      background: var(--gold); transition: width 0.3s;
+    }
+    .nav-center a:hover { color: var(--gold-lt); }
+    .nav-center a:hover::after { width: 100%; }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-phone {
+      color: var(--gold-lt); font-size: 0.8rem; font-weight: 600;
+      text-decoration: none; letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-phone:hover { color: var(--gold); }
+    .nav-reserve {
+      padding: 10px 22px; border-radius: 6px;
+      border: 1px solid var(--gold); color: var(--gold);
+      font-size: 0.72rem; font-weight: 600; text-decoration: none;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .nav-reserve:hover { background: var(--gold); color: var(--navy); }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh; min-height: 680px;
+      position: relative; overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(13,27,42,0.2) 0%, rgba(13,27,42,0.5) 50%, rgba(13,27,42,0.95) 100%),
+        linear-gradient(to right, rgba(13,27,42,0.6) 0%, transparent 50%),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=90') center/cover no-repeat;
+      animation: hbg 22s ease-in-out infinite alternate;
+    }
+    @keyframes hbg { from{transform:scale(1) translateX(0);} to{transform:scale(1.06) translateX(-15px);} }
+
+    /* City lights particles */
+    .city-lights {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(2px 2px at 20% 60%, rgba(201,168,76,0.6), transparent),
+        radial-gradient(1px 1px at 35% 70%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(2px 2px at 55% 65%, rgba(201,168,76,0.5), transparent),
+        radial-gradient(1px 1px at 70% 72%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(2px 2px at 80% 68%, rgba(201,168,76,0.4), transparent),
+        radial-gradient(1px 1px at 15% 75%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 45% 80%, rgba(201,168,76,0.3), transparent),
+        radial-gradient(2px 2px at 90% 62%, rgba(255,200,100,0.4), transparent);
+      animation: cityTwinkle 4s ease-in-out infinite alternate;
+    }
+    @keyframes cityTwinkle { 0%{opacity:0.6;} 100%{opacity:1;} }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 80px 90px; max-width: 860px;
+    }
+    .hero-pre {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 24px;
+      animation: fu 0.9s ease both;
+    }
+    .pre-line { width: 32px; height: 1px; background: var(--gold); }
+    .pre-text {
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .pre-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); animation: pd 2s ease infinite; }
+    @keyframes pd { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.4;transform:scale(0.7);} }
+
+    .hero-title {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 700; font-style: italic;
+      color: var(--cream); line-height: 0.95; letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      animation: fu 0.9s 0.1s ease both;
+    }
+    .hero-title-2 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(2rem, 4.5vw, 4rem);
+      font-weight: 400; color: var(--gold-lt);
+      line-height: 1.1; letter-spacing: 0.01em;
+      margin-bottom: 28px;
+      animation: fu 0.9s 0.2s ease both;
+    }
+    .hero-desc {
+      font-size: clamp(0.9rem, 1.5vw, 1rem);
+      color: var(--text-dim); line-height: 1.8; font-weight: 300;
+      max-width: 500px; margin-bottom: 44px;
+      animation: fu 0.9s 0.3s ease both;
+    }
+    .hero-ctas {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fu 0.9s 0.4s ease both;
+    }
+    .btn-gold {
+      padding: 15px 34px; border-radius: 6px;
+      background: var(--gold); color: var(--navy);
+      font-weight: 700; font-size: 0.8rem;
+      text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .btn-gold::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--gold-lt); transform: translateX(-100%); transition: transform 0.4s;
+    }
+    .btn-gold:hover::before { transform: translateX(0); }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(201,168,76,0.35); }
+    .btn-gold span { position: relative; z-index: 1; }
+    .btn-ghost-w {
+      padding: 15px 34px; border-radius: 6px;
+      border: 1px solid rgba(248,244,236,0.25); color: var(--text);
+      font-weight: 500; font-size: 0.8rem;
+      text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .btn-ghost-w:hover { border-color: var(--gold); color: var(--gold-lt); }
+
+    /* Hero stats strip */
+    .hero-stats {
+      position: absolute; bottom: 0; right: 0;
+      display: flex; border-top: 1px solid var(--border2);
+      border-left: 1px solid var(--border2);
+    }
+    .hstat {
+      padding: 22px 32px; border-right: 1px solid var(--border2);
+      text-align: center;
+      animation: fu 1s 0.6s ease both;
+    }
+    .hstat-n {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.8rem; font-weight: 700; color: var(--gold-lt); line-height: 1;
+    }
+    .hstat-l { font-size: 0.6rem; color: var(--text-dim); letter-spacing: 0.08em; margin-top: 4px; }
+
+    @keyframes fu { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+
+    /* ── GOLD DIVIDER ── */
+    .divider {
+      height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+
+    /* ── REVEAL ── */
+    .rv  { opacity:0; transform:translateY(36px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .rvl { opacity:0; transform:translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .rvr { opacity:0; transform:translateX(40px);  transition: opacity 0.8s ease, transform 0.8s ease; }
+    .rv.on,.rvl.on,.rvr.on { opacity:1; transform:none; }
+    .d1{transition-delay:.07s} .d2{transition-delay:.14s} .d3{transition-delay:.21s}
+    .d4{transition-delay:.28s} .d5{transition-delay:.35s} .d6{transition-delay:.42s}
+    .d7{transition-delay:.49s} .d8{transition-delay:.56s}
+
+    /* ── LAYOUT ── */
+    .sec { padding: 110px 80px; }
+    .ct  { max-width: 1200px; margin: 0 auto; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
+    }
+    .tag::before { content:''; width:20px; height:1px; background:var(--gold); display:block; }
+    .h2 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      font-weight: 700; font-style: italic;
+      line-height: 1.05; letter-spacing: -0.01em;
+      color: var(--cream); margin-bottom: 16px;
+    }
+    .h2 em { color: var(--gold-lt); font-style: normal; }
+    .sub { font-size: 0.92rem; color: var(--text-dim); max-width: 450px; line-height: 1.85; font-weight: 300; }
+
+    /* ── MARQUEE ── */
+    .mq-wrap { overflow: hidden; background: var(--gold); padding: 12px 0; }
+    .mq-inner { display: flex; animation: mq 26s linear infinite; white-space: nowrap; }
+    .mq-item {
+      color: rgba(13,27,42,0.75); font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; padding: 0 28px;
+      display: flex; align-items: center; gap: 28px;
+    }
+    .mq-item::after { content: '◆'; font-size: 0.35rem; }
+    @keyframes mq { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+    /* ── TERRACE FEATURE ── */
+    #terrace { background: var(--navy); padding: 0; }
+    .terrace-full {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+    }
+    .terrace-img {
+      position: relative; overflow: hidden;
+    }
+    .terrace-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.85);
+      transition: transform 0.8s ease, filter 0.5s;
+    }
+    .terrace-img:hover img { transform: scale(1.04); filter: brightness(1); }
+    .terrace-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 70%, var(--navy) 100%);
+    }
+    .terrace-info {
+      background: var(--navy2);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 72px;
+    }
+    .terrace-info .sub { max-width: 420px; margin-bottom: 48px; }
+    .view-feature {
+      background: rgba(201,168,76,0.05); border: 1px solid var(--border);
+      border-radius: 14px; padding: 28px 28px; margin-bottom: 16px;
+      display: flex; gap: 20px; align-items: flex-start;
+      transition: background 0.3s;
+    }
+    .view-feature:hover { background: rgba(201,168,76,0.1); }
+    .vf-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--gold-dim); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .vf-title { font-weight: 600; color: var(--cream); font-size: 0.9rem; margin-bottom: 4px; }
+    .vf-desc { font-size: 0.78rem; color: var(--text-dim); line-height: 1.6; }
+
+    /* ── MENU SHOWCASE ── */
+    #menu-sec { background: var(--navy3); }
+    .menu-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 56px; flex-wrap: wrap; gap: 24px; }
+    .menu-order-btn {
+      padding: 12px 24px; border-radius: 8px;
+      border: 1px solid var(--border); color: var(--gold);
+      font-size: 0.75rem; font-weight: 600; text-decoration: none;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .menu-order-btn:hover { background: var(--gold); color: var(--navy); }
+    .menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border2); border: 1px solid var(--border2); border-radius: 18px; overflow: hidden; }
+    .menu-col { background: var(--navy3); }
+    .mc-head {
+      padding: 20px 28px; border-bottom: 1px solid var(--border2);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .mc-head-icon { font-size: 1.2rem; }
+    .mc-head-title { font-family: 'Libre Baskerville', serif; font-size: 0.95rem; font-weight: 700; font-style: italic; color: var(--cream); }
+    .mc-items { padding: 8px 0; }
+    .mci {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 28px; border-bottom: 1px solid var(--border2);
+      gap: 16px; transition: background 0.25s;
+    }
+    .mci:last-child { border-bottom: none; }
+    .mci:hover { background: var(--mist); }
+    .mci-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+    .mci-dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--gold); flex-shrink: 0; }
+    .mci-name {
+      font-size: 0.88rem; color: var(--cream); font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mci-name-ka { font-size: 0.78rem; color: var(--text-dim); display: block; margin-top: 2px; font-weight: 300; }
+    .mci-badge {
+      font-size: 0.55rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); background: var(--gold-dim);
+      border: 1px solid rgba(201,168,76,0.2); border-radius: 4px; padding: 3px 8px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .mci-price { font-family: 'Libre Baskerville', serif; font-weight: 700; color: var(--gold-lt); font-size: 0.95rem; flex-shrink: 0; }
+
+    /* ── SIGNATURE DISHES ── */
+    #signature { background: var(--navy); }
+    .sig-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 56px; }
+    .sig-card {
+      border-radius: 18px; overflow: hidden; position: relative;
+      aspect-ratio: 3/4;
+      transition: transform 0.4s ease;
+    }
+    .sig-card:hover { transform: translateY(-8px); }
+    .sig-card img { width:100%; height:100%; object-fit:cover; transition: transform 0.7s ease; }
+    .sig-card:hover img { transform: scale(1.06); }
+    .sig-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,27,42,0.92) 0%, rgba(13,27,42,0.3) 55%, transparent 100%);
+    }
+    .sig-body {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 28px 24px;
+    }
+    .sig-tag {
+      display: inline-block; font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.25); border-radius: 4px;
+      padding: 3px 9px; margin-bottom: 10px;
+    }
+    .sig-name {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.3rem; font-weight: 700; font-style: italic;
+      color: var(--cream); margin-bottom: 6px; line-height: 1.2;
+    }
+    .sig-desc { font-size: 0.75rem; color: rgba(248,244,236,0.5); line-height: 1.5; }
+    .sig-price {
+      position: absolute; top: 18px; right: 18px;
+      background: rgba(13,27,42,0.8); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 14px; font-family: 'Libre Baskerville', serif;
+      font-weight: 700; color: var(--gold-lt); font-size: 0.88rem;
+    }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--navy2); }
+    .rev-layout { display:grid; grid-template-columns: 280px 1fr; gap: 64px; }
+    .rev-left { }
+    .rev-score {
+      background: var(--navy3); border: 1px solid var(--border2);
+      border-radius: 18px; padding: 36px 28px; text-align: center; margin-bottom: 24px;
+      position: sticky; top: 100px;
+    }
+    .rs-n {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 5rem; font-weight: 700; font-style: italic;
+      color: var(--gold); line-height: 1;
+    }
+    .rs-stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 3px; margin: 8px 0 6px; }
+    .rs-count { font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.08em; }
+    .rs-bars { display:flex; flex-direction:column; gap:10px; margin-top: 24px; }
+    .rsb-row { display:flex; align-items:center; gap:8px; }
+    .rsb-lbl { font-size: 0.68rem; color: var(--text-dim); width: 12px; text-align:right; flex-shrink:0; }
+    .rsb-track { flex:1; height:3px; background: rgba(255,255,255,0.06); border-radius:100px; overflow:hidden; }
+    .rsb-fill { height:100%; background: var(--gold); border-radius:100px; width:0; transition: width 1.6s ease; }
+
+    .rev-right { display:flex; flex-direction:column; gap:16px; }
+    .rc {
+      background: var(--navy3); border: 1px solid var(--border2);
+      border-radius: 16px; padding: 28px;
+      transition: border-color 0.3s;
+    }
+    .rc:hover { border-color: rgba(201,168,76,0.2); }
+    .rc-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; gap:12px; }
+    .rc-av {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: var(--navy); flex-shrink:0;
+    }
+    .rc-av-a { background: linear-gradient(135deg, var(--gold), var(--gold-lt)); }
+    .rc-av-b { background: linear-gradient(135deg, #4a7a5a, #6aaa80); }
+    .rc-av-c { background: linear-gradient(135deg, #5a6aaa, #7a8acc); }
+    .rc-name { font-weight: 600; color: var(--cream); font-size: 0.88rem; }
+    .rc-meta { font-size: 0.7rem; color: var(--text-dim); margin-top: 2px; }
+    .rc-stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 2px; }
+    .rc-text { font-size: 0.85rem; color: var(--text-dim); line-height: 1.75; font-style: italic; margin-bottom: 14px; }
+    .rc-chips { display:flex; gap:8px; flex-wrap:wrap; }
+    .rc-chip {
+      font-size: 0.58rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold); background: var(--gold-dim);
+      border: 1px solid rgba(201,168,76,0.15); border-radius: 4px; padding: 3px 9px;
+    }
+    .rc-owner {
+      margin-top: 14px; padding: 14px 16px; border-radius: 10px;
+      background: rgba(201,168,76,0.05); border-left: 2px solid var(--gold);
+    }
+    .rc-owner-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .rc-owner-text { font-size: 0.78rem; color: var(--text-dim); line-height: 1.6; }
+
+    /* ── VISIT ── */
+    #visit { background: var(--navy); }
+    .visit-grid { display:grid; grid-template-columns: 1fr 1.4fr; gap: 56px; }
+    .info-panel {
+      background: var(--navy2); border: 1px solid var(--border2);
+      border-radius: 18px; overflow: hidden;
+    }
+    .ip-head {
+      padding: 32px 36px;
+      background: linear-gradient(135deg, var(--sky), var(--navy2));
+      border-bottom: 1px solid var(--border2);
+    }
+    .ip-head-title {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.5rem; font-weight: 700; font-style: italic;
+      color: var(--cream); margin-bottom: 4px;
+    }
+    .ip-head-sub { font-size: 0.72rem; color: rgba(248,244,236,0.5); letter-spacing: 0.1em; }
+    .ip-badge {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
+      background: rgba(45,180,90,0.1); border: 1px solid rgba(45,180,90,0.25);
+      border-radius: 100px; padding: 6px 14px;
+    }
+    .ip-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #3adb6e; animation: blink 2s ease infinite; }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+    .ip-badge-text { font-size: 0.68rem; font-weight: 700; color: #3adb6e; letter-spacing: 0.1em; }
+    .ip-rows { padding: 0; }
+    .ip-row {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 20px 36px; border-bottom: 1px solid var(--border2);
+      transition: background 0.2s;
+    }
+    .ip-row:last-child { border-bottom: none; }
+    .ip-row:hover { background: rgba(255,255,255,0.02); }
+    .ip-ico {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--gold-dim); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .ip-lbl { font-size: 0.62rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 4px; }
+    .ip-val { font-size: 0.9rem; color: var(--cream); font-weight: 500; }
+    .ip-val a { color: var(--gold-lt); text-decoration: none; transition: color 0.2s; }
+    .ip-val a:hover { color: var(--gold); }
+    .ip-val-sub { font-size: 0.72rem; color: var(--text-dim); margin-top: 2px; }
+    .svc-strip { padding: 20px 36px; display:flex; gap:10px; flex-wrap:wrap; border-top: 1px solid var(--border2); }
+    .svc-tag {
+      padding: 8px 16px; border-radius: 6px;
+      border: 1px solid var(--border2); font-size: 0.72rem; color: var(--text-dim);
+      font-weight: 500; transition: all 0.2s;
+    }
+    .svc-tag:hover { border-color: var(--gold); color: var(--gold-lt); }
+    .map-wrap { border-radius: 18px; overflow: hidden; border: 1px solid var(--border2); height: 100%; min-height: 460px; }
+    .map-wrap iframe { width:100%; height:80%; min-height: 380px; border:none; display:block; }
+    .map-foot {
+      background: var(--navy2); padding: 16px 24px; border-top: 1px solid var(--border2);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .mf-name { font-family:'Libre Baskerville',serif; font-weight:700; font-style:italic; color:var(--cream); font-size:0.9rem; }
+    .mf-link { color:var(--gold-lt); font-size:0.72rem; font-weight:600; text-decoration:none; letter-spacing:0.06em; transition: color 0.2s; }
+    .mf-link:hover { color:var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid var(--border2);
+      padding: 56px 80px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--border2);
+    }
+    .f-logo-main {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.6rem; font-weight: 700; font-style: italic;
+      color: var(--cream); margin-bottom: 6px;
+    }
+    .f-logo-sub { font-size: 0.55rem; color: var(--gold); letter-spacing: 0.28em; text-transform: uppercase; margin-bottom: 16px; }
+    .f-tagline { font-size: 0.8rem; color: var(--text-dim); line-height: 1.7; max-width: 280px; }
+    .f-col-title { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+    .f-links { display: flex; flex-direction: column; gap: 10px; }
+    .f-link { color: var(--text-dim); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+    .f-link:hover { color: var(--gold-lt); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 32px; flex-wrap: wrap; gap: 12px;
+    }
+    .f-copy { font-size: 0.7rem; color: rgba(248,244,236,0.18); }
+    .f-copy a { color: rgba(201,168,76,0.5); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .sec { padding: 90px 40px; }
+      nav { padding: 20px 40px; }
+      nav.s { padding: 14px 40px; }
+      .hero-content { padding: 0 48px 80px; }
+      .sig-grid { grid-template-columns: 1fr 1fr; }
+      .rev-layout { grid-template-columns: 1fr; }
+      .rev-score { position: static; }
+      .visit-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      nav.s { padding: 12px 20px; }
+      .nav-center,.nav-right { display: none; }
+      .hero-content { padding: 0 24px 80px; }
+      .hero-stats { display: none; }
+      .terrace-full { grid-template-columns: 1fr; }
+      .terrace-img { height: 50vh; }
+      .terrace-info { padding: 60px 32px; }
+      .menu-cols { grid-template-columns: 1fr; }
+      .sig-grid { grid-template-columns: 1fr; }
+      .sec { padding: 70px 20px; }
+      footer { padding: 40px 24px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .rev-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="c"></div>
+<div id="cd"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="logo">
+    <div class="logo-main">Iveria</div>
+    <div class="logo-sub">Rose Revolution Square · Tbilisi</div>
+  </a>
+  <ul class="nav-center">
+    <li><a href="#terrace">ტერასა</a></li>
+    <li><a href="#menu-sec">მენიუ</a></li>
+    <li><a href="#reviews">შეფასებები</a></li>
+    <li><a href="#visit">ვიზიტი</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:59102-78-33" class="nav-phone">☎ 591 02 78 33</a>
+    <a href="#visit" class="nav-reserve">დაჯავშნე</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="city-lights"></div>
+  <div class="hero-content">
+    <div class="hero-pre">
+      <div class="pre-line"></div>
+      <div class="pre-text">ვარდების მოედანი 1 · თბილისი</div>
+      <div class="pre-dot"></div>
+    </div>
+    <h1 class="hero-title">Iveria</h1>
+    <div class="hero-title-2">ქალაქის სული —<br />ყავის სუნი</div>
+    <p class="hero-desc">
+      თბილისის გულში, ვარდების მოედანზე — კაფე ტერასით, ქალაქის პანორამული ხედით, Tiramisu-ით, რომელიც სტუმრებს ეზვავება. ღიაა შუამდე ღამე.
+    </p>
+    <div class="hero-ctas">
+      <a href="#menu-sec" class="btn-gold"><span>☕ მენიუ</span></a>
+      <a href="tel:59102-78-33" class="btn-ghost-w">☎ 591 02 78 33</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat">
+      <div class="hstat-n">4.5★</div>
+      <div class="hstat-l">1,626 შეფასება</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-n">24:00</div>
+      <div class="hstat-l">ღიაა შუაღამემდე</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-n">20–60₾</div>
+      <div class="hstat-l">ფასები</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-inner">
+    <div class="mq-item">Iveria Cafe</div>
+    <div class="mq-item">ვარდების მოედანი</div>
+    <div class="mq-item">Tiramisu</div>
+    <div class="mq-item">Basque Cheesecake</div>
+    <div class="mq-item">ტერასა · City View</div>
+    <div class="mq-item">4.5★ · 1,626 შეფასება</div>
+    <div class="mq-item">ღიაა 24:00-მდე</div>
+    <div class="mq-item">Silk Hospitality</div>
+    <div class="mq-item">Iveria Cafe</div>
+    <div class="mq-item">ვარდების მოედანი</div>
+    <div class="mq-item">Tiramisu</div>
+    <div class="mq-item">Basque Cheesecake</div>
+    <div class="mq-item">ტერასა · City View</div>
+    <div class="mq-item">4.5★ · 1,626 შეფასება</div>
+    <div class="mq-item">ღიაა 24:00-მდე</div>
+    <div class="mq-item">Silk Hospitality</div>
+  </div>
+</div>
+
+<!-- TERRACE -->
+<section id="terrace">
+  <div class="terrace-full">
+    <div class="terrace-img">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900&q=85" alt="Iveria Cafe Terrace View" loading="lazy" />
+      <div class="terrace-img-overlay"></div>
+    </div>
+    <div class="terrace-info">
+      <span class="tag rv">ჩვენი განსხვავება</span>
+      <h2 class="h2 rv">ტერასა<br /><em>ქალაქის ზემოთ</em></h2>
+      <p class="sub rv">თბილისის ძველი სახლები, ჯვრის მონასტრის ხედი, მთავარი მოედნის ხმაური — ეს ყველაფერი შენი ყავის ჭიქასთან ერთად.</p>
+
+      <div class="view-feature rv d1">
+        <div class="vf-icon">🌆</div>
+        <div>
+          <div class="vf-title">პანორამული ხედი</div>
+          <div class="vf-desc">ვარდების მოედნიდან — თბილისის ყველაზე ემოციური ხედი. სტუმრები ამბობენ: "Balcony view is stunning."</div>
+        </div>
+      </div>
+      <div class="view-feature rv d2">
+        <div class="vf-icon">🌙</div>
+        <div>
+          <div class="vf-title">ღია 24:00-მდე</div>
+          <div class="vf-desc">საღამოს ქალაქის განათება + ღამის ჩაი ან ღვინო ტერასაზე — Iveria-ს ოქროს საათი.</div>
+        </div>
+      </div>
+      <div class="view-feature rv d3">
+        <div class="vf-icon">☕</div>
+        <div>
+          <div class="vf-title">Silk Hospitality Group</div>
+          <div class="vf-desc">პროფესიონალური ჯგუფის სერვისი — სასტუმრო კლასის სტუმართმოყვარეობა კაფეს ფორმატში.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu-sec" class="sec">
+  <div class="ct">
+    <div class="menu-header">
+      <div class="rv">
+        <span class="tag">მენიუ</span>
+        <h2 class="h2">კულინარიული<br /><em>სელექცია</em></h2>
+      </div>
+      <a href="https://qr.silkhospitality.com" target="_blank" rel="noopener" class="menu-order-btn rv">სრული მენიუ →</a>
+    </div>
+    <div class="menu-cols rv">
+      <div class="menu-col">
+        <div class="mc-head">
+          <span class="mc-head-icon">☕</span>
+          <span class="mc-head-title">სასმელები</span>
+        </div>
+        <div class="mc-items">
+          <div class="mci">
+            <div class="mci-left"><div class="mci-dot"></div><div><div class="mci-name">Iced Coffee</div></div></div>
+            <div class="mci-badge">★ Popular</div>
+            <div class="mci-price">14 ₾</div>
+          </div>
+          <div class="mci">
+            <div class="mci-left"><div class="mci-dot"></div><div><div class="mci-name">ლატე</div></div></div>
+            <div class="mci-badge">★ Popular</div>
+            <div class="mci-price">13 ₾</div>
+          </div>
+          <div class="mci">
+            <div class="mci-left"><div class="mci-dot"></div><div><div class="mci-name">Cappuccino</div></div></div>
+            <div class="mci-price">12 ₾</div>
+          </div>
+          <div class="mci">
+            <div class="mci-left"><div class="mci-dot"></div><div><div class="mci-name">Orange Juice</div></div></div>
+            <div class="mci-price">12 ₾</div>
+          </div>
+          <div class="mci">
+            <div class="mci-left"><div class="mci-dot"></div><div><div class="mci-name">Americano</div></div></div>
+            <div class="mci-price">9 ₾</div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-col">
+        <div class="mc-head">
+          <span class="mc-head-icon">🍽</span>
+          <span class="mc-head-title">საჭმელი</span>
+        </div>
+        <div class="mc-items">
+          <div class="mci">
+            <div class="mci-left"><div class="mci-dot"></div><div><div class="mci-name">Smoked Salmon Club Vaidi</div></div></div>
+            <div class="mci-badge">★ Popular</div>
+            <div class="mci-price">38 ₾</div>
+          </div>
+          <div class="mci">
+            <div class="mci-left"><div class="mci-dot"></div><div>
+              <div class="mci-name">Salmon &amp; Avocado Bagel</div>
+              <span class="mci-name-ka">ორაგულისა და ავოკადოს ბაგელ სენდვიჩი</span>
+            </div></div>
+            <div class="mci-badge">★ Popular</div>
+            <div class="mci-price">36 ₾</div>
+          </div>
+          <div class="mci">
+            <div class="mci-left"><div class="mci-dot"></div><div><div class="mci-name">Chicken Poke Bowl</div><span class="mci-name-ka">Sweet &amp; Sour Chicken</span></div></div>
+            <div class="mci-badge">★ Popular</div>
+            <div class="mci-price">34 ₾</div>
+          </div>
+          <div class="mci">
+            <div class="mci-left"><div class="mci-dot"></div><div><div class="mci-name">Custom Breakfast Plate</div></div></div>
+            <div class="mci-badge">★ Popular</div>
+            <div class="mci-price">28 ₾</div>
+          </div>
+          <div class="mci">
+            <div class="mci-left"><div class="mci-dot"></div><div><div class="mci-name">Omelette</div></div></div>
+            <div class="mci-price">22 ₾</div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-col">
+        <div class="mc-head">
+          <span class="mc-head-icon">🍰</span>
+          <span class="mc-head-title">დესერტი</span>
+        </div>
+        <div class="mc-items">
+          <div class="mci">
+            <div class="mci-left"><div class="mci-dot"></div><div><div class="mci-name">Tiramisu</div></div></div>
+            <div class="mci-badge">★ Popular</div>
+            <div class="mci-price">22 ₾</div>
+          </div>
+          <div class="mci">
+            <div class="mci-left"><div class="mci-dot"></div><div>
+              <div class="mci-name">Basque Cheesecake</div>
+              <span class="mci-name-ka">ბასკური ჩიზქეიქი</span>
+            </div></div>
+            <div class="mci-badge">★ Popular</div>
+            <div class="mci-price">20 ₾</div>
+          </div>
+          <div class="mci">
+            <div class="mci-left"><div class="mci-dot"></div><div><div class="mci-name">Banana Cake</div></div></div>
+            <div class="mci-price">18 ₾</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<section id="signature" class="sec">
+  <div class="ct">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:64px">
+      <div class="rv">
+        <span class="tag">სპეციალობა</span>
+        <h2 class="h2">საიდუმლო<br /><em>ინგრედიენტები</em></h2>
+      </div>
+      <p class="sub rv">ყოველი კერძი — ხელნაკეთი. Silk Hospitality Group-ის სტანდარტი — სასტუმრო სამზარეულო კაფეს ფასებში.</p>
+    </div>
+    <div class="sig-grid">
+      <div class="sig-card rv d1">
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=85" alt="Tiramisu" loading="lazy" />
+        <div class="sig-overlay"></div>
+        <div class="sig-price">22 ₾</div>
+        <div class="sig-body">
+          <div class="sig-tag">★ ყველაზე პოპულარული</div>
+          <div class="sig-name">Tiramisu</div>
+          <div class="sig-desc">იტალიური კლასიკა, ყველა სტუმრის ფავორიტი</div>
+        </div>
+      </div>
+      <div class="sig-card rv d2">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=85" alt="Basque Cheesecake" loading="lazy" />
+        <div class="sig-overlay"></div>
+        <div class="sig-price">20 ₾</div>
+        <div class="sig-body">
+          <div class="sig-tag">★ სიახლე</div>
+          <div class="sig-name">Basque Cheesecake</div>
+          <div class="sig-desc">ბასკური ჩიზქეიქი — ნაზი, კრემისებური, სხვა რამ</div>
+        </div>
+      </div>
+      <div class="sig-card rv d3">
+        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=85" alt="Salmon Bagel" loading="lazy" />
+        <div class="sig-overlay"></div>
+        <div class="sig-price">36 ₾</div>
+        <div class="sig-body">
+          <div class="sig-tag">★ Chef's Choice</div>
+          <div class="sig-name">Salmon &amp; Avocado Bagel</div>
+          <div class="sig-desc">ორაგული, ავოკადო, კრემ-ჩიზი</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="sec">
+  <div class="ct">
+    <div class="rv" style="margin-bottom:56px">
+      <span class="tag">შეფასებები</span>
+      <h2 class="h2">სტუმრები<br /><em>ამბობენ</em></h2>
+    </div>
+    <div class="rev-layout">
+      <div class="rev-left rv">
+        <div class="rev-score" id="rev-score">
+          <div class="rs-n">4.5</div>
+          <div class="rs-stars">★★★★½</div>
+          <div class="rs-count">1,626 Google შეფასება</div>
+          <div class="rs-bars">
+            <div class="rsb-row"><div class="rsb-lbl">5</div><div class="rsb-track"><div class="rsb-fill" data-w="74"></div></div></div>
+            <div class="rsb-row"><div class="rsb-lbl">4</div><div class="rsb-track"><div class="rsb-fill" data-w="15"></div></div></div>
+            <div class="rsb-row"><div class="rsb-lbl">3</div><div class="rsb-track"><div class="rsb-fill" data-w="6"></div></div></div>
+            <div class="rsb-row"><div class="rsb-lbl">2</div><div class="rsb-track"><div class="rsb-fill" data-w="3"></div></div></div>
+            <div class="rsb-row"><div class="rsb-lbl">1</div><div class="rsb-track"><div class="rsb-fill" data-w="2"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-right">
+        <div class="rc rv d1">
+          <div class="rc-top">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="rc-av rc-av-a">E</div>
+              <div>
+                <div class="rc-name">Emine Terzioğlu</div>
+                <div class="rc-meta">5 reviews &nbsp;·&nbsp; 1 month ago</div>
+              </div>
+            </div>
+            <div class="rc-stars">★★★★★</div>
+          </div>
+          <p class="rc-text">"I just randomly came here without any expectations. But the cake I had was one of the best I have ever tried. The americano was ok, not bitter at all. The balcony view is stunning. This is my 5th or 6th time to come to Tbilisi. After Cafe Stamba, here becomes my second fav place."</p>
+          <div class="rc-chips">
+            <span class="rc-chip">ბასკური ჩიზქეიქი</span>
+            <span class="rc-chip">ბალკონი</span>
+            <span class="rc-chip">City View</span>
+          </div>
+          <div class="rc-owner">
+            <div class="rc-owner-label">Iveria Cafe — პასუხი</div>
+            <div class="rc-owner-text">Dear Emine! Thank you so much for your lovely review! We're truly happy to hear that our cake and view made such an impression. We look forward to welcoming you again!</div>
+          </div>
+        </div>
+        <div class="rc rv d2">
+          <div class="rc-top">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="rc-av rc-av-b">M</div>
+              <div>
+                <div class="rc-name">M E</div>
+                <div class="rc-meta">Local Guide · 16 reviews &nbsp;·&nbsp; 5 months ago</div>
+              </div>
+            </div>
+            <div class="rc-stars">★★★★★</div>
+          </div>
+          <p class="rc-text">"Food was amazing and more filling than I thought it would be. We got the hotdog with chicken and cheese — honestly it was delectable, 9.2/10. The only nice, not overly processed dish I've had in Tbilisi."</p>
+          <div class="rc-chips">
+            <span class="rc-chip">Chicken Hot Dog</span>
+            <span class="rc-chip">ხარისხი</span>
+          </div>
+        </div>
+        <div class="rc rv d3">
+          <div class="rc-top">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="rc-av rc-av-c">ნ</div>
+              <div>
+                <div class="rc-name">ნინო კ.</div>
+                <div class="rc-meta">ადგილობრივი &nbsp;·&nbsp; 2 თვის წინ</div>
+              </div>
+            </div>
+            <div class="rc-stars">★★★★★</div>
+          </div>
+          <p class="rc-text">"Tiramisu — ჩემს ცხოვრებაში ნომერ 1. ვარდების მოედნის ხედი + ეს დესერტი = სრულყოფილება. Iced Coffee-ც ძალიან კარგია — ადვილი გახდება ჩვეული."</p>
+          <div class="rc-chips">
+            <span class="rc-chip">Tiramisu</span>
+            <span class="rc-chip">Iced Coffee</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="sec">
+  <div class="ct">
+    <div class="rv" style="text-align:center;margin-bottom:56px">
+      <span class="tag" style="justify-content:center">გვეწვიე</span>
+      <h2 class="h2" style="text-align:center">ვარდების<br /><em>მოედანი 1</em></h2>
+    </div>
+    <div class="visit-grid">
+      <div class="rvl">
+        <div class="info-panel">
+          <div class="ip-head">
+            <div class="ip-head-title">Iveria Cafe</div>
+            <div class="ip-head-sub">ივერია კაფე · Silk Hospitality Group</div>
+            <div class="ip-badge">
+              <div class="ip-badge-dot"></div>
+              <div class="ip-badge-text">ახლა ღიაა · 24:00-მდე</div>
+            </div>
+          </div>
+          <div class="ip-rows">
+            <div class="ip-row">
+              <div class="ip-ico">📍</div>
+              <div>
+                <div class="ip-lbl">მისამართი</div>
+                <div class="ip-val">ვარდების მოედანი 1, თბილისი</div>
+                <div class="ip-val-sub">Rose Revolution Square</div>
+              </div>
+            </div>
+            <div class="ip-row">
+              <div class="ip-ico">📞</div>
+              <div>
+                <div class="ip-lbl">ტელეფონი</div>
+                <div class="ip-val"><a href="tel:59102-78-33">591 02 78 33</a></div>
+              </div>
+            </div>
+            <div class="ip-row">
+              <div class="ip-ico">🕙</div>
+              <div>
+                <div class="ip-lbl">სამუშაო საათები</div>
+                <div class="ip-val">ყოველდღე — 24:00-მდე</div>
+                <div class="ip-val-sub">შუაღამემდე ღიაა</div>
+              </div>
+            </div>
+            <div class="ip-row">
+              <div class="ip-ico">💳</div>
+              <div>
+                <div class="ip-lbl">ფასები</div>
+                <div class="ip-val">20 – 60 ₾ ერთ ადამიანზე</div>
+              </div>
+            </div>
+            <div class="ip-row">
+              <div class="ip-ico">📘</div>
+              <div>
+                <div class="ip-lbl">Facebook &amp; Online Menu</div>
+                <div class="ip-val"><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a> &nbsp;·&nbsp; <a href="https://qr.silkhospitality.com" target="_blank" rel="noopener">სრული მენიუ</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="svc-strip">
+            <div class="svc-tag">🍽 Dine-in</div>
+            <div class="svc-tag">🥡 Takeaway</div>
+            <div class="svc-tag">🛵 Delivery</div>
+            <div class="svc-tag">🌆 ტერასა</div>
+          </div>
+        </div>
+      </div>
+      <div class="rvr">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2978.5!2d44.7972!3d41.6946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440cd!2s1+Rose+Revolution+Square+Tbilisi!5e0!3m2!1ska!2sge!4v1"
+            allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Iveria Cafe on Google Maps">
+          </iframe>
+          <div class="map-foot">
+            <div>
+              <div class="mf-name">Iveria Cafe</div>
+              <div style="font-size:0.7rem;color:var(--text-dim)">ვარდების მოედანი 1</div>
+            </div>
+            <a href="https://maps.google.com/?q=Iveria+Cafe+Rose+Revolution+Square+Tbilisi" target="_blank" rel="noopener" class="mf-link">&#8599; Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="f-logo-main">Iveria</div>
+      <div class="f-logo-sub">Rose Revolution Square · Tbilisi</div>
+      <p class="f-tagline">ვარდების მოედნის ყველაზე ლამაზი ხედი — ყავა, დესერტი და ქალაქის სული ერთ სივრცეში.</p>
+    </div>
+    <div>
+      <div class="f-col-title">ნავიგაცია</div>
+      <div class="f-links">
+        <a href="#terrace" class="f-link">ტერასა და ხედი</a>
+        <a href="#menu-sec" class="f-link">მენიუ</a>
+        <a href="#signature" class="f-link">სპეციალობა</a>
+        <a href="#reviews" class="f-link">შეფასებები</a>
+        <a href="#visit" class="f-link">ვიზიტი</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">კონტაქტი</div>
+      <div class="f-links">
+        <a href="tel:59102-78-33" class="f-link">☎ 591 02 78 33</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" class="f-link">📘 Facebook</a>
+        <a href="https://qr.silkhospitality.com" target="_blank" rel="noopener" class="f-link">🍽 სრული მენიუ</a>
+        <span class="f-link" style="cursor:default">📍 ვარდების მოედანი 1</span>
+        <span class="f-link" style="cursor:default">🕙 ყოველდღე 24:00-მდე</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">&copy; 2025 Iveria Cafe · Silk Hospitality Group · Built by <a href="https://codesmyth.dev">CodesMyth</a></div>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const c=document.getElementById('c'), cd=document.getElementById('cd');
+  let mx=0,my=0, lx=0,ly=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX; my=e.clientY;
+    cd.style.left=mx+'px'; cd.style.top=my+'px';
+  });
+  (function raf(){
+    lx+=(mx-lx)*0.1; ly+=(my-ly)*0.1;
+    c.style.left=lx+'px'; c.style.top=ly+'px';
+    requestAnimationFrame(raf);
+  })();
+  document.querySelectorAll('a,button,.sig-card,.rc').forEach(el=>{
+    el.addEventListener('mouseenter',()=>c.classList.add('h'));
+    el.addEventListener('mouseleave',()=>c.classList.remove('h'));
+  });
+
+  // Nav
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>60),{passive:true});
+
+  // Reveal
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+  },{threshold:0.1});
+  document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>io.observe(el));
+
+  // Rating bars
+  const barIo=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.rsb-fill').forEach(b=>{ b.style.width=b.dataset.w+'%'; });
+        barIo.unobserve(e.target);
+      }
+    });
+  },{threshold:0.3});
+  const rs=document.getElementById('rev-score');
+  if(rs) barIo.observe(rs);
+</script>
+
+</body>
+</html>
